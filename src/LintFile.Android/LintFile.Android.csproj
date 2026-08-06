@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Enable trim analyzers for Android class libraries.
+      To learn more, see: https://learn.microsoft.com/dotnet/core/deploying/trimming/prepare-libraries-for-trimming
+    -->
+    <IsTrimmable>true</IsTrimmable>
+    <PackageId>LintFile.Android</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>qbhx224</Authors>
+    <Description>Android 文件操作�?SAF/Shizuku/自动化权�?支持访问 /Android/data(移植�?Android �?LintFile, LGPL v2.1)</Description>
+    <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/qbhx224/LintFile-.NET</RepositoryUrl>
+    <PackageTags>android;file;shizuku;saf;lintfile</PackageTags>
+    <!-- 让库生成�?AAR 携带 AndroidManifest.xml:权限�?ShizukuProvider 自动合并到使用方 app,无需手动配置 -->
+    <AndroidManifest>AndroidManifest.xml</AndroidManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LintFile.Core\LintFile.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Shizuku API + SAF 封装均走 Maven AAR,不引入任�?AndroidX NuGet 依赖,
+      避免�?MAUI 框架内置�?Xamarin.AndroidX.Core 版本冲突(启动�?TypeLoadException)�?      Repository �?AndroidMavenLibrary 的元数据(默认 central):
+      google = https://dl.google.com/android/maven2/ (国内可达)
+      Shizuku 13.1.5 �?newProcess �?private,需反射调用,�?ShizukuBridge
+    -->
+    <AndroidMavenLibrary Include="dev.rikka.shizuku:api" Version="13.1.5" />
+    <AndroidMavenLibrary Include="dev.rikka.shizuku:provider" Version="13.1.5" />
+    <AndroidMavenLibrary Include="dev.rikka.shizuku:aidl" Version="13.1.5" />
+    <AndroidMavenLibrary Include="dev.rikka.shizuku:shared" Version="13.1.5" />
+    <AndroidMavenLibrary Include="androidx.documentfile:documentfile" Version="1.1.0" Repository="google" VerifyDependencies="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- documentfile �?Java 传递依赖运行时由消费方(MAUI)内置�?AndroidX 库满�?此处忽略验证 -->
+    <AndroidIgnoredJavaDependency Include="androidx.core:core:1.7.0" />
+    <AndroidIgnoredJavaDependency Include="androidx.annotation:annotation:1.8.1" />
+    <AndroidIgnoredJavaDependency Include="androidx.annotation:annotation-jvm:1.8.1" />
+    <AndroidIgnoredJavaDependency Include="androidx.annotation:annotation-experimental:1.1.0" />
+    <AndroidIgnoredJavaDependency Include="androidx.collection:collection:1.0.0" />
+    <AndroidIgnoredJavaDependency Include="androidx.concurrent:concurrent-futures:1.0.0" />
+    <AndroidIgnoredJavaDependency Include="androidx.lifecycle:lifecycle-runtime:2.3.1" />
+    <AndroidIgnoredJavaDependency Include="androidx.versionedparcelable:versionedparcelable:1.1.1" />
+    <AndroidIgnoredJavaDependency Include="org.jspecify:jspecify:1.0.0" />
+    <AndroidIgnoredJavaDependency Include="org.jetbrains.kotlin:kotlin-stdlib:1.7.10" />
+  </ItemGroup>
+</Project>
+

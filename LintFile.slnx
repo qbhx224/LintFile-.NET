@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LintFile.Android/LintFile.Android.csproj" />
+    <Project Path="src/LintFile.Core/LintFile.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LintFile.Tests/LintFile.Tests.csproj" />
+  </Folder>
+</Solution>

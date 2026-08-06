@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>LintFile.Core</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>qbhx224</Authors>
+    <Description>��ƽ̨�ļ����������:LintFile ����DefaultFile/ShizukuFile ʵ�֡�·���淶���� shell ����(��ֲ�� Android �� LintFile, LGPL v2.1)</Description>
+    <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/qbhx224/LintFile-.NET</RepositoryUrl>
+    <PackageTags>android;file;shizuku;saf;lintfile</PackageTags>
+  </PropertyGroup>
+
+</Project>
+

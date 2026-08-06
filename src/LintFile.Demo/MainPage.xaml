@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LintFile.Demo.MainPage"
+             Title="LintFile .NET 联调">
+
+    <Grid Padding="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,*" RowSpacing="8">
+
+        <Grid Grid.Row="0" ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Button x:Name="NormalModeBtn" Text="NORMAL 模式" Clicked="OnNormalModeClicked" />
+            <Button Grid.Column="1" x:Name="ShizukuModeBtn" Text="SHIZUKU 模式" Clicked="OnShizukuModeClicked" />
+        </Grid>
+
+        <Button Grid.Row="1" Text="2. Shizuku 可用性检查" Clicked="OnShizukuCheckClicked" />
+        <Button Grid.Row="2" Text="3. 列 /sdcard 根目录" Clicked="OnListSdcardClicked" />
+        <Button Grid.Row="3" Text="4. 列 /Android/data" Clicked="OnListAndroidDataClicked" />
+        <Button Grid.Row="4" Text="5. /Android/data/&lt;pkg&gt; CRUD" Clicked="OnPrivateRoundTripClicked" />
+        <Button Grid.Row="5" Text="6. use() 权限流程演示" Clicked="OnUseDemoClicked" />
+
+        <Label Grid.Row="6" Text="输出:" FontAttributes="Bold" />
+        <Editor x:Name="Output" Grid.Row="7"
+                IsReadOnly="True" FontFamily="monospace" FontSize="12"
+                BackgroundColor="#1A1A1A" TextColor="#E0E0E0" />
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,17 @@
+# .NET 构建产物
+bin/
+obj/
+*.user
+
+# 本地打包产物(发布由 GitHub Actions 完成)
+artifacts/
+
+# 本机环境配置(JDK/Android SDK 路径,参考 Directory.Build.props.example)
+Directory.Build.props
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.suo
+*.userprefs
