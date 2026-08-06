@@ -190,8 +190,9 @@ internal sealed class ShizukuProcessHandle : IProcessHandle
     {
         _process = process;
         // .NET Android 将 java.io.InputStream/OutputStream 直接绑定为 System.IO.Stream
-        InputStream = process.InputStream;
-        OutputStream = process.OutputStream;
+        // Java Process 流非空是平台契约,绑定类型可空,用 Stream.Null 兜底避免可空性警告
+        InputStream = process.InputStream ?? Stream.Null;
+        OutputStream = process.OutputStream ?? Stream.Null;
         var stderr = process.ErrorStream;
         StderrStream = stderr;
     }

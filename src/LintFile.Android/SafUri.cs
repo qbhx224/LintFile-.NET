@@ -1,4 +1,4 @@
-// Modified from io.github.lumkit.io (LintFile, LGPL v2.1), original author: lumkit.
+﻿// Modified from io.github.lumkit.io (LintFile, LGPL v2.1), original author: lumkit.
 // Modified by qbhx224 on 2026-08-06. See NOTICE.md.
 
 using Android.App;
@@ -11,8 +11,7 @@ using AndroidEnvironment = Android.OS.Environment;
 namespace LintFile.IO.Android;
 
 /// <summary>
-/// SAF(Storage Access Framework)路径与 Uri 工具,移植自 Kotlin 版 saf.kt。
-/// </summary>
+/// SAF(Storage Access Framework)璺緞涓?Uri 宸ュ叿,绉绘鑷?Kotlin 鐗?saf.kt銆?/// </summary>
 public static class SafUri
 {
     public static string AndroidPath =>
@@ -28,8 +27,7 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 提取路径所属卷根,如 /storage/emulated/0、/storage/XXXX-XXXX。
-    /// </summary>
+    /// 鎻愬彇璺緞鎵€灞炲嵎鏍?濡?/storage/emulated/0銆?storage/XXXX-XXXX銆?    /// </summary>
     public static string? VolumeRoot(string path)
     {
         var pure = PathLogic.StripHiddenChar(path);
@@ -39,9 +37,8 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 计算 SAF 授权根(树)的绝对路径:
-    /// 优先定位到 /Android/data/&lt;包名&gt;,其次 /Android,最后卷根。
-    /// </summary>
+    /// 璁＄畻 SAF 鎺堟潈鏍?鏍?鐨勭粷瀵硅矾寰?
+    /// 浼樺厛瀹氫綅鍒?/Android/data/&lt;鍖呭悕&gt;,鍏舵 /Android,鏈€鍚庡嵎鏍广€?    /// </summary>
     public static string AuthorityRootPath(string path)
     {
         var pure = PathLogic.StripHiddenChar(path);
@@ -61,8 +58,7 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 路径相对授权根的剩余部分。
-    /// </summary>
+    /// 璺緞鐩稿鎺堟潈鏍圭殑鍓╀綑閮ㄥ垎銆?    /// </summary>
     public static string PrimaryChildPath(string path)
     {
         var pure = PathLogic.StripHiddenChar(path);
@@ -76,9 +72,8 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 绝对路径映射为 DocumentsProvider 的 document id,
-    /// 主卷使用 primary: 前缀,SD 卡等使用卷 id 前缀。
-    /// </summary>
+    /// 缁濆璺緞鏄犲皠涓?DocumentsProvider 鐨?document id,
+    /// 涓诲嵎浣跨敤 primary: 鍓嶇紑,SD 鍗＄瓑浣跨敤鍗?id 鍓嶇紑銆?    /// </summary>
     public static string FolderId(string path, bool hide = true)
     {
         var pure = PathLogic.StripHiddenChar(path);
@@ -95,7 +90,7 @@ public static class SafUri
     }
 
     public static Uri Uri(string path, bool hide = true) =>
-        new Uri.Builder()
+        new global::Android.Net.Uri.Builder()
             .Scheme("content")
             .Authority("com.android.externalstorage.documents")
             .AppendPath("tree")
@@ -103,7 +98,7 @@ public static class SafUri
             .Build();
 
     public static Uri DocumentUri(string path, bool hide = true) =>
-        new Uri.Builder()
+        new global::Android.Net.Uri.Builder()
             .Scheme("content")
             .Authority("com.android.externalstorage.documents")
             .AppendPath("tree")
@@ -113,13 +108,12 @@ public static class SafUri
             .Build();
 
     /// <summary>
-    /// 授权根对应的 tree+document 复合 URI,用于 SAF 授权选择器的初始定位。
-    /// </summary>
+    /// 鎺堟潈鏍瑰搴旂殑 tree+document 澶嶅悎 URI,鐢ㄤ簬 SAF 鎺堟潈閫夋嫨鍣ㄧ殑鍒濆瀹氫綅銆?    /// </summary>
     public static Uri DocumentUriForPermissions(string path, bool hide = true)
     {
         var rootPath = AuthorityRootPath(path);
         var id = FolderId(rootPath, hide);
-        return new Uri.Builder()
+        return new global::Android.Net.Uri.Builder()
             .Scheme("content")
             .Authority("com.android.externalstorage.documents")
             .AppendPath("tree")
@@ -130,14 +124,12 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 构造访问指定路径所需的 tree+document 复合 URI。
-    /// tree 段使用授权根,document 段使用完整目标路径。
-    /// </summary>
+    /// 鏋勯€犺闂寚瀹氳矾寰勬墍闇€鐨?tree+document 澶嶅悎 URI銆?    /// tree 娈典娇鐢ㄦ巿鏉冩牴,document 娈典娇鐢ㄥ畬鏁寸洰鏍囪矾寰勩€?    /// </summary>
     public static Uri DocumentReallyUri(string path, bool hide = false)
     {
         var treeDocId = FolderId(AuthorityRootPath(path), hide: false);
         var docId = FolderId(path, hide);
-        return new Uri.Builder()
+        return new global::Android.Net.Uri.Builder()
             .Scheme("content")
             .Authority("com.android.externalstorage.documents")
             .AppendPath("tree")
@@ -178,9 +170,7 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 判断当前 uri 是否已被持久化授权覆盖。
-    /// 通过比较 document id 前缀判断,目标属于任一已授权树即视为已授权。
-    /// </summary>
+    /// 鍒ゆ柇褰撳墠 uri 鏄惁宸茶鎸佷箙鍖栨巿鏉冭鐩栥€?    /// 閫氳繃姣旇緝 document id 鍓嶇紑鍒ゆ柇,鐩爣灞炰簬浠讳竴宸叉巿鏉冩爲鍗宠涓哄凡鎺堟潈銆?    /// </summary>
     public static bool IsInPersistedUriPermissions(Uri uri)
     {
         var context = LintFileAndroid.Context;
@@ -209,8 +199,7 @@ public static class SafUri
     }
 
     /// <summary>
-    /// 将 document uri 或 tree uri 解析为绝对路径,支持 primary 与 SD 卡卷。
-    /// </summary>
+    /// 灏?document uri 鎴?tree uri 瑙ｆ瀽涓虹粷瀵硅矾寰?鏀寔 primary 涓?SD 鍗″嵎銆?    /// </summary>
     public static string AbsolutePath(Uri uri)
     {
         var decoded = global::Android.Net.Uri.Decode(uri.ToString()!)!;
@@ -227,3 +216,4 @@ public static class SafUri
         return System.IO.Path.Combine(root, relative);
     }
 }
+
