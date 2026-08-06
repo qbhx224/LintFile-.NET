@@ -4,7 +4,8 @@
 namespace LintFile.IO;
 
 /// <summary>
-/// java.io.File 语义�?System.IO 实现�?/// </summary>
+/// java.io.File 语义的 System.IO 实现。
+/// </summary>
 public sealed class DefaultFile : LintFile
 {
     public DefaultFile(string path) : base(path)
