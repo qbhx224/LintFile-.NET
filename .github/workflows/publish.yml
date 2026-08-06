@@ -33,6 +33,11 @@ jobs:
           build-tools-version: 36.0.0
           cmdline-tools-version: latest
 
+      # net9.0-android 目标需要 API 35 平台
+      - name: Install Android platform 35
+        run: |
+          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" "platforms;android-35"
+
       - name: Install Android workload
         run: dotnet workload install android
 
