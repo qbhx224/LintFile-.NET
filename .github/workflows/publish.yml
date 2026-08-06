@@ -31,8 +31,18 @@ jobs:
           dotnet pack src/LintFile.Core -c Release -o artifacts
           dotnet pack src/LintFile.Android -c Release -o artifacts
 
-      - name: Push to NuGet (Trusted Publishing)
+      # Trusted Publishing:OIDC 换发 1 小时有效期的临时 API Key,无需存储任何密钥
+      - name: NuGet login (OIDC → temp API key)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: qbhx224 # nuget.org 用户名(profile name),不是邮箱
+
+      - name: Push to NuGet
         run: |
-          dotnet nuget push artifacts/*.nupkg \
-            --source https://api.nuget.org/v3/index.json \
-            --api-key ${{ secrets.NUGET_API_KEY }}
+          dotnet nuget push artifacts/LintFile.Core.1.0.0.nupkg \
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+            --source https://api.nuget.org/v3/index.json
+          dotnet nuget push artifacts/LintFile.Android.1.0.0.nupkg \
+            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+            --source https://api.nuget.org/v3/index.json

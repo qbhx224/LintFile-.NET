@@ -100,16 +100,20 @@ dotnet pack src/LintFile.Android -c Release -o artifacts
 ### 通过 GitHub Actions 发布到 NuGet(Trusted Publishing)
 
 仓库已包含 [.github/workflows/publish.yml](.github/workflows/publish.yml):
-打 `v*` 标签或手动触发后,自动打包并推送到 NuGet.org。
+打 `v*` 标签或手动触发后,自动打包并推送到 NuGet.org(使用 `NuGet/login@v1` 通过 OIDC 换发临时 API Key,**无需任何长期密钥**)。
 
-在 NuGet.org 上配置 Trusted Publisher(无需 API Key):
+在 NuGet.org 上配置 Trusted Publisher:
 
-1. 登录 nuget.org → 账号头像 → **API Keys → Trusted Publishers**
-2. **Add publisher**,填写:
-   - GitHub Organization: `qbhx224`
-   - Repository: `LintFile-.NET`
-   - Workflow name: `publish`
-3. 发布时给仓库打标签 `v1.0.0` 即触发
+1. 登录 nuget.org → 点击右上角用户名 → **"受信任的发布"**(Trusted Publishers)
+2. **"添加新的受信任发布策略"**,填写:
+   - 存储库所有者: `qbhx224`
+   - 存储库: `LintFile-.NET`
+   - 工作流文件: `publish.yml`(仅文件名,不含路径)
+   - 环境: 留空
+3. 首次发布后策略自动转为永久生效(私有仓库需 7 天内完成首次发布)
+
+> 注意: 若 `LintFile.Core` / `LintFile.Android` 包 ID 已被他人占用,
+> 首次发布时 nuget.org 会提示你验证包所有权。
 
 参考: <https://learn.microsoft.com/zh-cn/nuget/nuget-org/trusted-publishing>
 
