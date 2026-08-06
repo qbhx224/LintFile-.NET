@@ -20,6 +20,19 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 36
+          build-tools-version: 36.0.0
+          cmdline-tools-version: latest
+
       - name: Install Android workload
         run: dotnet workload install android
 
@@ -40,9 +53,6 @@ jobs:
 
       - name: Push to NuGet
         run: |
-          dotnet nuget push artifacts/LintFile.Core.1.0.0.nupkg \
-            --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
-            --source https://api.nuget.org/v3/index.json
-          dotnet nuget push artifacts/LintFile.Android.1.0.0.nupkg \
+          dotnet nuget push artifacts/*.nupkg \
             --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
             --source https://api.nuget.org/v3/index.json
