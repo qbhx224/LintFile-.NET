@@ -22,4 +22,4 @@ jobs:
       - name: Test core
         run: dotnet test tests/LintFile.Tests/LintFile.Tests.csproj -f ${{ matrix.tfm }} -p:TargetFrameworks=${{ matrix.tfm }} --configuration Release
       - name: Pack core
-        run: dotnet pack src/LintFile.Core/LintFile.Core.csproj -f ${{ matrix.tfm }} -p:TargetFrameworks=${{ matrix.tfm }} --configuration Release --no-restore
+        run: dotnet pack src/LintFile.Core/LintFile.Core.csproj -p:TargetFrameworks=${{ matrix.tfm }} --configuration Release
