@@ -128,8 +128,8 @@ public sealed class SafFile : LintFile
         {
             if (GetParentFile() is not SafFile parent || !parent.Exists())
                 throw new FileNotFoundException($"No such file or directory: {GetParent()}");
-            parent._documentFile?.CreateFile("application/octet-stream", Name)
-                ?? throw new FileNotFoundException($"Cannot create file: {Path}");
+            if (parent._documentFile?.CreateFile("application/octet-stream", Name) == null)
+                throw new FileNotFoundException($"Cannot create file: {Path}");
         }
         var stream = context.ContentResolver?.OpenOutputStream(SafUri.DocumentReallyUri(Path), "rwt");
         return stream ?? throw new FileNotFoundException($"No such file or directory: {Path}");
