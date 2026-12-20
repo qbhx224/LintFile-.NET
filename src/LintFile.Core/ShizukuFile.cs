@@ -23,6 +23,11 @@ public class ShizukuFile : LintFile
         _executor = executor;
     }
 
+    internal ShizukuFile(string path, IShellExecutor executor, IPathPolicy pathPolicy) : base(path, pathPolicy)
+    {
+        _executor = executor;
+    }
+
     public ShizukuFile(LintFile file) : base(file)
     {
         _executor = ResolveExecutor();
@@ -112,7 +117,7 @@ public class ShizukuFile : LintFile
         List().Where(filter).ToArray();
 
     public override LintFile[] ListFiles() =>
-        List().Select(name => new ShizukuFile(PathLogic.JavaResolve(PathLogic.StripHiddenChar(Path), name)))
+        List().Select(name => new ShizukuFile(PathLogic.JavaResolve(Path, name)))
             .ToArray();
 
     public override LintFile[] ListFiles(Func<LintFile, bool> filter) =>

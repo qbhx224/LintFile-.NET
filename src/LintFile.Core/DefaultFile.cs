@@ -12,6 +12,10 @@ public sealed class DefaultFile : LintFile
     {
     }
 
+    internal DefaultFile(string path, IPathPolicy pathPolicy) : base(path, pathPolicy)
+    {
+    }
+
     public DefaultFile(LintFile file) : base(file)
     {
     }

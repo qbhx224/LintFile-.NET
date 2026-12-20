@@ -54,6 +54,8 @@ public static class SafUri
         var androidIdx = pure.IndexOf("/Android", StringComparison.Ordinal);
         if (androidIdx >= 0)
         {
+            var afterMarker = androidIdx + "/Android".Length;
+            if (afterMarker < pure.Length && pure[afterMarker] != '/') return root;
             var end = pure.IndexOf('/', androidIdx + "/Android".Length);
             return end < 0 ? pure : pure.Substring(0, end);
         }
@@ -193,7 +195,9 @@ public static class SafUri
         {
             var theirs = perm.Uri.ToString()!.Replace("%E2%80%8D", "", StringComparison.Ordinal);
             var theirDoc = LastDocSegment(theirs);
-            if (mineDoc.StartsWith(theirDoc, StringComparison.Ordinal)
+            if ((mineDoc == theirDoc
+                 || mineDoc.StartsWith(theirDoc + "%2F", StringComparison.Ordinal)
+                 || mineDoc.StartsWith(theirDoc + "/", StringComparison.Ordinal))
                 && (perm.IsReadPermission || perm.IsWritePermission))
                 return true;
         }
