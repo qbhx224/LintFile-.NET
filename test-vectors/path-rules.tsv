@@ -1,0 +1,6 @@
+# input	expected normalized root	locked subtree
+/storage/emulated/0/Android/data/com.example/files	/storage/emulated/0	/storage/emulated/0/Android/data/com.example
+/storage/emulated/0/Android/obb/main.obb	/storage/emulated/0	/storage/emulated/0/Android/obb
+/storage/emulated/0/Android/media/com.example/DCIM	/storage/emulated/0	
+/storage/emulated/0/Androidness/data/com.example/file	/storage/emulated/0	
+/storage/emulated/0/Download/file.txt	/storage/emulated/0	

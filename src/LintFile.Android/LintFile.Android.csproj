@@ -10,7 +10,7 @@
     -->
     <IsTrimmable>true</IsTrimmable>
     <PackageId>LintFile.Android</PackageId>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <Authors>qbhx224</Authors>
     <Description>Android 文件操作库:SAF/Shizuku/自动化权限,支持访问 /Android/data(移植自 Android 版 LintFile, LGPL v2.1)</Description>
     <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>

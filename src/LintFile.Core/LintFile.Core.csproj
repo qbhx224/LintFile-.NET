@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <PackageId>LintFile.Core</PackageId>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <Authors>qbhx224</Authors>
     <Description>跨平台文件操作库核心:LintFile 抽象、DefaultFile/ShizukuFile 实现、路径规范化与 shell 解析(移植自 Android 版 LintFile, LGPL v2.1)</Description>
     <PackageLicenseExpression>LGPL-2.1-or-later</PackageLicenseExpression>

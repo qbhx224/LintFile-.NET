@@ -20,10 +20,10 @@
 ```
 LintFile-.NET/
 ├── src/
-│   ├── LintFile.Core/       net10.0 — LintFile 抽象、DefaultFile/ShizukuFile 实现、路径与 shell 解析纯逻辑
-│   ├── LintFile.Android/    net10.0-android — Shizuku 桥接 / SAF / 权限流程(自动合并 manifest)
+│   ├── LintFile.Core/       net9.0;net10.0 — LintFile 抽象、DefaultFile/ShizukuFile 实现、LintFileScope 与路径/shell 纯逻辑
+│   ├── LintFile.Android/    net9.0-android;net10.0-android — Shizuku 桥接 / SAF / 权限流程(自动合并 manifest)
 │   └── LintFile.Demo/       MAUI 联调示例 app
-├── tests/LintFile.Tests/    47 个单元测试(xUnit)
+├── tests/LintFile.Tests/    53 个单元测试(xUnit)
 └── NOTICE.md / LICENSE      LGPL v2.1 衍生作品声明
 ```
 
@@ -32,7 +32,7 @@ LintFile-.NET/
 ### 1. 引用 NuGet 包
 
 ```xml
-<PackageReference Include="LintFile.Android" Version="1.0.0" />
+<PackageReference Include="LintFile.Android" Version="1.1.0" />
 ```
 
 `LintFile.Core` 会作为依赖自动引入。库的 AAR 依赖与 AndroidManifest(存储权限 + ShizukuProvider)会在构建时**自动合并**,使用方无需手动配置。
@@ -64,6 +64,18 @@ var infos = file.ListFilesWithAttributes();
 // 打开流
 using var input = file.OpenInputStream();
 using var output = file.OpenOutputStream();
+
+// 便捷字节/文本读写与 RenameTo(LintFile)
+file.WriteBytes([1, 2, 3]);
+var bytes = file.ReadBytes();
+file.WriteText("hello lintfile");
+var text = file.ReadText();
+file.RenameTo(LintFiles.File("/storage/emulated/0/Download/renamed.txt"));
+
+// 实例作用域(无全局状态)与批量探测
+var scope = LintFileConfiguration.CreateScope();
+var scoped = scope.File("/storage/emulated/0/Download/a.txt");
+var stats = scope.BatchStat([scoped.Path, "/storage/emulated/0/Download/missing.txt"]);
 ```
 
 ### 4. 权限安全作用域
