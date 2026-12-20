@@ -42,16 +42,16 @@ jobs:
         run: dotnet workload install android
 
       - name: Restore
-        run: dotnet restore LintFile.slnx
+        run: dotnet restore LintFile.slnx -p:CheckEolWorkloads=false
 
       # 预热 Maven POM 缓存并串行构建,避免多 TFM 并行下载 POM 的文件锁冲突
       - name: Build
-        run: dotnet build LintFile.slnx -c Release -m:1
+        run: dotnet build LintFile.slnx -c Release -m:1 -p:CheckEolWorkloads=false
 
       - name: Pack
         run: |
-          dotnet pack src/LintFile.Core -c Release -o artifacts -m:1
-          dotnet pack src/LintFile.Android -c Release -o artifacts -m:1
+          dotnet pack src/LintFile.Core -c Release -o artifacts -m:1 -p:CheckEolWorkloads=false
+          dotnet pack src/LintFile.Android -c Release -o artifacts -m:1 -p:CheckEolWorkloads=false
 
       # Trusted Publishing:OIDC 换发 1 小时有效期的临时 API Key,无需存储任何密钥
       - name: NuGet login (OIDC → temp API key)
