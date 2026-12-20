@@ -30,6 +30,19 @@ public static class LintFiles
             _ => CreateUserFile(PathLogic.JavaResolve(dir.Path, LintFileConfiguration.PathPolicy.Normalize(child)))
         };
 
+    public static Dictionary<string, LintFileInfo?> BatchStat(IEnumerable<string> paths)
+    {
+        var result = new Dictionary<string, LintFileInfo?>(StringComparer.Ordinal);
+        foreach (var path in paths)
+        {
+            var f = File(path);
+            result[path] = f.Exists()
+                ? new LintFileInfo(f.Name, f.Length(), f.LastModified(), f.IsDirectory(), f.IsFile())
+                : null;
+        }
+        return result;
+    }
+
     private static LintFile CreateUserFile(string path)
     {
         var safFactory = LintFileConfiguration.SafFileFactory;

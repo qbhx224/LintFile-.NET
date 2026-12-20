@@ -24,6 +24,26 @@ public static class LintFileConfiguration
     /// </summary>
     public static Func<string, LintFile>? SafFileFactory { get; private set; }
 
+    /// <summary>
+    /// Creates an isolated configuration scope. The legacy static properties
+    /// remain available for compatibility and are captured at this point.
+    /// </summary>
+    public static LintFileScope CreateScope(
+        LintFileConfig? config = null,
+        IPathPolicy? pathPolicy = null,
+        Func<IShellExecutor>? shellExecutorFactory = null,
+        Func<string, LintFile>? safFileFactory = null)
+    {
+        lock (Sync)
+        {
+            return new LintFileScope(
+                new LintFileConfig { IoModel = (config ?? Config).IoModel },
+                pathPolicy ?? PathPolicy,
+                shellExecutorFactory ?? ShellExecutorFactory,
+                safFileFactory ?? SafFileFactory);
+        }
+    }
+
     public static void Init(
         LintFileConfig? config = null,
         IPathPolicy? pathPolicy = null,

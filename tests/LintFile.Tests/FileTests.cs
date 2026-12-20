@@ -47,6 +47,12 @@ public sealed class FakeShellExecutor : IShellExecutor
     }
 }
 
+file sealed class PreservePathPolicy : IPathPolicy
+{
+    public string Normalize(string path) => path;
+    public bool IsSafDir(string path) => false;
+}
+
 public class ShizukuFileLogicTests : IDisposable
 {
     private readonly FakeShellExecutor _executor = new();
@@ -116,6 +122,16 @@ public class ShizukuFileLogicTests : IDisposable
         _file.RenameTo("/sdcard/Android\u200D/data/new");
         Assert.Contains("'/sdcard/Android/data/new'", _executor.Executed[0]);
     }
+
+    [Fact]
+    public void ListFiles_preservesDisguisedParentPath()
+    {
+        _executor.LsResult = "child.txt";
+        LintFileConfiguration.Init(pathPolicy: new PreservePathPolicy());
+        var parent = new ShizukuFile("/sdcard/Android\u200D/data/com.example.app", _executor);
+        var child = Assert.Single(parent.ListFiles());
+        Assert.Equal("/sdcard/Android\u200D/data/com.example.app/child.txt", child.Path);
+    }
 }
 
 public class DefaultFileTests : IDisposable
@@ -160,6 +176,18 @@ public class DefaultFileTests : IDisposable
 
         Assert.True(f.Delete());
         Assert.False(f.Exists());
+    }
+
+    [Fact]
+    public void OpenOutputStream_truncatesExistingContents()
+    {
+        var f = new DefaultFile(Path.Combine(_root, "truncate.txt"));
+        File.WriteAllText(f.Path, "long-content");
+        using (var s = f.OpenOutputStream())
+        using (var w = new StreamWriter(s))
+            w.Write("short");
+
+        Assert.Equal("short", File.ReadAllText(f.Path));
     }
 
     [Fact]
@@ -214,5 +242,59 @@ public class DefaultFileTests : IDisposable
         Assert.Equal(a, b);
         Assert.Equal(a.GetHashCode(), b.GetHashCode());
         Assert.NotEqual(a, c);
+    }
+
+    [Fact]
+    public void CreateScope_createsIndependentFactory()
+    {
+        var scope = LintFileConfiguration.CreateScope();
+        var file = scope.File(Path.Combine(_root, "scoped.txt"));
+        Assert.Equal(Path.Combine(_root, "scoped.txt"), file.Path);
+    }
+
+    [Fact]
+    public void ReadWriteBytesAndText_roundTrip()
+    {
+        var bin = new DefaultFile(Path.Combine(_root, "data.bin"));
+        byte[] payload = [1, 3, 5, 7, 9];
+        bin.WriteBytes(payload);
+        Assert.Equal(payload, bin.ReadBytes());
+
+        var txt = new DefaultFile(Path.Combine(_root, "note.txt"));
+        txt.WriteText("hello lintfile net");
+        Assert.Equal("hello lintfile net", txt.ReadText());
+    }
+
+    [Fact]
+    public void RenameToLintFile_movesFile()
+    {
+        var src = new DefaultFile(Path.Combine(_root, "src.txt"));
+        var dst = new DefaultFile(Path.Combine(_root, "dst.txt"));
+        src.WriteText("moved");
+
+        Assert.True(src.RenameTo(dst));
+        Assert.False(src.Exists());
+        Assert.True(dst.Exists());
+        Assert.Equal("moved", dst.ReadText());
+    }
+
+    [Fact]
+    public void BatchStat_scopeAndStatic_returnInfoAndNull()
+    {
+        var existing = new DefaultFile(Path.Combine(_root, "exists.txt"));
+        existing.WriteText("12345");
+        var missingPath = Path.Combine(_root, "missing.txt");
+
+        var scope = LintFileConfiguration.CreateScope();
+        var scopedResult = scope.BatchStat([existing.Path, missingPath]);
+        Assert.NotNull(scopedResult[existing.Path]);
+        Assert.Equal("exists.txt", scopedResult[existing.Path]!.Name);
+        Assert.Equal(5L, scopedResult[existing.Path]!.Size);
+        Assert.True(scopedResult[existing.Path]!.IsFile);
+        Assert.Null(scopedResult[missingPath]);
+
+        var staticResult = LintFiles.BatchStat([existing.Path, missingPath]);
+        Assert.NotNull(staticResult[existing.Path]);
+        Assert.Null(staticResult[missingPath]);
     }
 }

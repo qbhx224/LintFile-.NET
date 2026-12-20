@@ -18,6 +18,11 @@ public abstract class LintFile : IEquatable<LintFile>, IComparable<LintFile>
         _path = LintFileConfiguration.PathPolicy.Normalize(path);
     }
 
+    protected LintFile(string path, IPathPolicy pathPolicy)
+    {
+        _path = pathPolicy.Normalize(path);
+    }
+
     protected LintFile(LintFile file)
     {
         _path = file._path;
@@ -79,6 +84,28 @@ public abstract class LintFile : IEquatable<LintFile>, IComparable<LintFile>
     public abstract bool Mkdirs();
     public abstract bool RenameTo(string dest);
 
+    public bool RenameTo(LintFile dest) => RenameTo(dest.Path);
+
+    public byte[] ReadBytes()
+    {
+        using var input = OpenInputStream();
+        using var buffer = new MemoryStream();
+        input.CopyTo(buffer);
+        return buffer.ToArray();
+    }
+
+    public void WriteBytes(byte[] bytes)
+    {
+        using var output = OpenOutputStream();
+        output.Write(bytes, 0, bytes.Length);
+    }
+
+    public string ReadText(System.Text.Encoding? encoding = null) =>
+        (encoding ?? System.Text.Encoding.UTF8).GetString(ReadBytes());
+
+    public void WriteText(string text, System.Text.Encoding? encoding = null) =>
+        WriteBytes((encoding ?? System.Text.Encoding.UTF8).GetBytes(text));
+
     /// <summary>
     /// 打开输入流,读取完成后调用方负责关闭。
     /// </summary>
@@ -107,7 +134,8 @@ public abstract class LintFile : IEquatable<LintFile>, IComparable<LintFile>
     {
         try
         {
-            return new FileStream(_path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+            // Match Kotlin FileOutputStream semantics and replace the previous contents.
+            return new FileStream(_path, FileMode.Create, FileAccess.Write, FileShare.None);
         }
         catch (IOException e)
         {
